@@ -95,11 +95,27 @@ class AudioEngine {
     }
   }
 
-  pause() {
+  /** Volta a trilha para o começo (a demo jogável começa sempre do zero). */
+  restart() {
+    this.setup()
+    this.el!.currentTime = 0
+  }
+
+  /** `now`: para na hora, sem fade (pausa do jogo: o relógio não pode andar depois da pausa). */
+  pause(now = false) {
     const el = this.el
     if (!el || !this.active) return
     this.active = false
     this.emit()
+    if (now) {
+      window.clearTimeout(this.stopTimer)
+      if (this.gain && this.ctx) {
+        this.gain.gain.cancelScheduledValues(this.ctx.currentTime)
+        this.gain.gain.value = 0
+      }
+      el.pause()
+      return
+    }
     if (this.gain && this.ctx) {
       const g = this.gain.gain
       g.cancelScheduledValues(this.ctx.currentTime)

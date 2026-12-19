@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- is-awake: aqui não tem o "acordar" da landing, as animações rodam desde o começo. -->
+<html lang="pt-BR" class="is-awake">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#14091a" />
+    <meta
+      name="description"
+      content="Demo jogável de Nyxie: Dead Air. Enfrente A Dama do Reverb no Cemitério de Fitas, atacando e defendendo no ritmo da trilha."
+    />
+    <title>Jogar · Nyxie: Dead Air</title>
+    <link rel="canonical" href="%SITE_URL%/jogar/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nyxie: Dead Air" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="%SITE_URL%/jogar/" />
+    <meta property="og:title" content="Nyxie: Dead Air · Demo jogável" />
+    <meta property="og:description" content="Mundo 02, Cemitério de Fitas. Derrube A Dama do Reverb no compasso." />
+    <meta property="og:image" content="%SITE_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f06ba8' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;700;800&family=Pixelify+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="audio" href="/assets/trilha-dead-air.mp3" />
+  </head>
+  <body class="jogo-body">
+    <div id="jogo"></div>
+    <noscript><p style="padding: 24px">A demo precisa de JavaScript ligado para rodar.</p></noscript>
+    <script type="module" src="/src/jogo/main.tsx"></script>
+  </body>
+</html>

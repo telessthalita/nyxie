@@ -24,6 +24,7 @@ O layout chegou pronto no Figma. Este repositório é a outra metade do trabalho
 - Trilha sonora ligada por padrão, com botão de sino, que pausa sozinha quando um vídeo com som toca
 - **A página pulsa no ritmo da trilha**: brilhos, anéis e corações reagem ao grave da música em tempo real
 - **Mini-jogo de ritmo**: o HUD da seção de jogabilidade vira jogável, sincronizado com a trilha
+- **O jogo em /jogar/**: a descida inteira da história, jogável no navegador. Quatro mundos, quatro chefes, palco entre as descidas, tudo no compasso
 
 ## Em números
 
@@ -168,6 +169,15 @@ As decisões 10 a 14 são os diferenciais: o que esta landing faz e o Figma não
 - **Decisão:** tags Open Graph e Twitter Card com uma arte própria de 1200×630 (`public/og-image.jpg`). A arte é gerada a partir de um HTML (`scripts/og-card.html`) com as fontes e cores do design, fotografado pelo Chrome sem janela (`npm run og`). O endereço do site vem de uma variável de ambiente no build.
 - **Descartado:** usar um print da página como prévia.
 
+<a id="demo"></a>
+
+### 15. O jogo de verdade, contado como na landing
+
+- **Contexto:** a landing promete um RPG de ritmo e ação: Velvet Static apagada, a irmã levada pelo Silêncio, o Bones nos fones, quatro mundos com BPM próprio, chefes que são músicas, palco entre as descidas. Um mini-jogo de duas pistas não cumpria essa promessa.
+- **Decisão:** `/jogar/` virou o jogo. Abertura com a história, palco (hub) com guarda-roupa, loja de fones e troféus, e a descida: vista de cima, salas de luta, baú de relíquias e chefe em cada mundo. Golpe, esquiva e o Drop do Baixo (segurar 4 tempos e soltar) só rendem no compasso. A música de cada mundo é composta no navegador com Web Audio, no BPM que a landing anuncia (96, 120, 140 e o ??? do Silêncio, que acelera e some). O Mundo 02 usa a trilha de verdade, com camadas extras por cima. Combos ligam faixas da música (as Combos Mixtape). Morreu, a fita volta ao início, mas as notas ficam. Os 10 visuais entram com os bônus anunciados.
+- **Onde fica cada coisa:** regras e salas em `game.ts`, chefes em `bosses.ts`, música e relógio em `audio.ts`, desenho em `render.ts` (canvas), artes em SVG em `art.ts`, textos e números em `content.ts`, progresso salvo em `save.ts`, telas em `App.tsx`.
+- **Descartado:** motor de jogo pronto (Phaser e cia.), pesado demais para o que precisa; pedir faixas novas antes de ter o jogo de pé.
+- **Custo:** a Nyxie é recortada da folha de visuais (`npm run sprites`), então tem uma pose só, animada no código. Inimigos, chefes e o Bones são desenhos em SVG feitos para o jogo, não vieram do Figma: valem uma passada da biatriz. As músicas sintetizadas são um ponto de partida até existirem faixas reais.
 ## Stack
 
 Vite · React 19 (com pré-renderização) · TypeScript · CSS puro · Web Audio API · sharp · Git e GitHub · Render
@@ -192,6 +202,7 @@ npm run build
 - `src/components/`: ícones, peças reutilizáveis e a trilha sonora
 - `src/audio/`: motor de áudio, BPM medido e o pulso da página
 - `src/sections/HudGame.tsx`: o mini-jogo de ritmo
+- `src/jogo/`: o jogo (veja a decisão 15)
 - `src/wake.ts`: o "acordar" da página na primeira interação
 - `scripts/`: pré-renderização e geração da imagem de prévia (`npm run og`)
 - `public/assets/`: imagens, vídeos e áudio

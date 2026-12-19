@@ -1646,6 +1646,18 @@ html:not(.is-awake) *::after {
   line-height: 1.6;
   color: var(--muted);
 }
+.hud-demo {
+  font-family: var(--pixel);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--pink-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hud-demo:hover {
+  color: var(--text);
+}
 .hud-start kbd {
   display: inline-block;
   padding: 0 6px;

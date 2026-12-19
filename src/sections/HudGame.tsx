@@ -229,6 +229,9 @@ export function HudGame() {
           <p>
             Toque ou aperte <kbd>espaço</kbd> quando o coração chegar no anel.
           </p>
+          <a className="hud-demo" href="/jogar/">
+            Quer jogar de verdade? Desça com a Nyxie →
+          </a>
         </div>
       )}
     </div>

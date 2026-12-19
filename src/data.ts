@@ -5,6 +5,7 @@
   { label: 'Mundos', href: '/#mundos' },
   { label: 'Edições', href: '/#edicoes' },
   { label: 'FAQ', href: '/#faq' },
+  { label: 'Jogar', href: '/jogar/' },
 ]
 
 export const SOCIALS = ['TikTok', 'Discord', 'YouTube', 'Steam']

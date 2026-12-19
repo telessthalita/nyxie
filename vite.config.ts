@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 
 /**
@@ -13,6 +14,18 @@ const siteUrl = (): Plugin => ({
 })
 
 // https://vite.dev/config/
-export default defineConfig({
+// Duas páginas: a landing (/) e a demo jogável (/jogar/). No build de servidor (pré-renderização)
+// a entrada vem do --ssr, então as páginas só entram no build do navegador.
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), siteUrl()],
-})
+  build: isSsrBuild
+    ? {}
+    : {
+        rollupOptions: {
+          input: {
+            main: fileURLToPath(new URL('index.html', import.meta.url)),
+            jogar: fileURLToPath(new URL('jogar/index.html', import.meta.url)),
+          },
+        },
+      },
+}))
